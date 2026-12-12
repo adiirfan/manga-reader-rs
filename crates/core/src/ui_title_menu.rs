@@ -45,12 +45,18 @@ pub struct TitleMenuItem {
 
 const MENU_ROW: f32 = 48.0;
 
-/// A group name worth showing under a chapter. Some sites hand over a line of their own
-/// code (`group.setName("temp")`) instead of a name; that is left out.
-pub fn shown_scanlator(s: &str) -> &str {
+/// Checks whether a scanlator string looks like a leaked method call.
+/// Some sites hand over a line of their own code (`group.setName("temp")`) instead of a name; that is left out.
+/// Old comment above kept for posterity. Method is unused.
+#[allow(dead_code)]
+pub fn looks_like_code(s: &str) -> bool {
     let t = s.trim();
-    let looks_like_code = t.ends_with(')') && t.find('(').is_some_and(|i| i > 0 && !t[..i].contains(' ') && t[..i].contains('.'));
-    if looks_like_code { "" } else { t }
+    t.ends_with(')') && t.find('(').is_some_and(|i| i > 0 && !t[..i].contains(' ') && t[..i].contains('.'))
+}
+
+/// A group name worth showing under a chapter.
+pub fn shown_scanlator(s: &str) -> &str {
+    s.trim();
 }
 
 impl AppState {
